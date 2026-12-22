@@ -1,0 +1,22 @@
+import { chromium } from 'playwright';
+import { readFileSync, writeFileSync, mkdirSync } from 'fs';
+const out='/home/user/sandbox/src/assets/projects/'; mkdirSync(out,{recursive:true});
+const b = await chromium.launch();
+const ua='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
+const c = await b.newContext({viewport:{width:1440,height:900},userAgent:ua}); const p = await c.newPage();
+await p.goto('https://www.rudoworld.com/',{waitUntil:'load',timeout:60000}); await p.waitForTimeout(2500);
+const shot = async (n)=>{ await p.evaluate(()=>{ for (const e of document.querySelectorAll('body *')) { const s=getComputedStyle(e); if (s.position==='fixed' && (/whatsapp/i.test(e.textContent||'') || e.offsetWidth<120) && e.offsetWidth<400) e.style.visibility='hidden'; } }); await p.waitForTimeout(300); await p.screenshot({path:`/tmp/lab/${n}.png`}); };
+await shot('rw-a');
+for (const [n,y] of [['rw-b',900],['rw-c',3900]]) { let cur=await p.evaluate(()=>scrollY); await p.mouse.move(700,450); for(;cur<y;cur+=300){await p.mouse.wheel(0,300); await p.waitForTimeout(140);} await p.evaluate(v=>scrollTo(0,v),y); await p.waitForTimeout(2200); await shot(n); }
+await c.close();
+const pg = await b.newPage();
+const enc = async (src,name,w,q)=>{ const data='data:image/png;base64,'+readFileSync(src).toString('base64');
+  const r = await pg.evaluate(async({data,w,q})=>{ const i=new Image(); i.src=data; await i.decode(); const h=Math.round(w*i.height/i.width); const c=document.createElement('canvas'); c.width=w;c.height=h; const x=c.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(i,0,0,w,h); return c.toDataURL('image/webp',q); },{data,w,q});
+  const buf=Buffer.from(r.split(',')[1],'base64'); writeFileSync(out+name+'.webp',buf); console.log(name,(buf.length/1024).toFixed(1)+'KB'); };
+await enc('/tmp/lab/tripzo-fold.png','tripzo',1280,.7);
+await enc('/tmp/lab/darkmetrix-fold.png','darkmetrix-home',1200,.72);
+await enc('/tmp/lab/dark-0.png','darkmetrix-expertise',1200,.7);
+await enc('/tmp/lab/rw-a.png','rudoworld-home',960,.7);
+await enc('/tmp/lab/rw-b.png','rudoworld-about',960,.7);
+await enc('/tmp/lab/rw-c.png','rudoworld-why',960,.7);
+await b.close();

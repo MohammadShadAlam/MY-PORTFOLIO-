@@ -1,0 +1,32 @@
+<!doctype html><meta charset=utf8>
+<style>
+@font-face{font-family:"Anek Latin";src:url(/node_modules/@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2);font-weight:100 800;font-stretch:75% 125%}
+body{margin:0;display:grid;grid-template-columns:repeat(3,560px);font:12px sans-serif}
+div{position:relative;width:560px;height:520px} canvas{width:100%;height:100%;display:block}
+small{position:absolute;left:10px;top:8px;opacity:.7}
+</style><body>
+<script type="module">
+import { createLayout } from '/src/pins/layout.ts';
+import { getRelief, terraces } from '/src/pins/reliefs.ts';
+import { PinSimulation } from '/src/pins/simulation.ts';
+import { createRamp } from '/src/pins/ramps.ts';
+import { WebGLPinView } from '/src/pins/webgl-view.ts';
+await document.fonts.load('800 100px "Anek Latin"','MSA</>@?');
+const D=Math.PI/180;
+const list = JSON.parse(new URLSearchParams(location.search).get('v'));
+window.t0=performance.now();
+for (const o of list) {
+  const box=document.createElement('div'); box.style.background=o.bg; box.style.color=o.fg||'#000';
+  const c=document.createElement('canvas'); box.append(c); const s=document.createElement('small'); s.textContent=JSON.stringify(o); box.append(s); document.body.append(box);
+  const layout=createLayout(o.side||51);
+  const sim=new PinSimulation(layout,getRelief(o.relief));
+  if(o.level) terraces.level=o.level;
+  sim.morph=o.board||0; sim.spin=o.spin||0.3;
+  if(o.px!==undefined) Object.assign(sim.pointer,{x:o.px,z:o.pz,power:1});
+  sim.settle(o.time||4);
+  const view=new WebGLPinView(c,layout,{segments:10,shadowSize:2048,motes:o.motes??40});
+  view.resize(560,520,1.5);
+  view.render(sim,{x:o.x||280,y:o.y||262,radius:o.r||225,tilt:o.tilt*D,yaw:(o.yaw||0)*D,roll:(o.roll||0)*D,amp:o.amp||0.34},createRamp(o.ramp),o.time||4);
+}
+window.done=true;
+</script>

@@ -1,0 +1,480 @@
+.projects {
+  padding: var(--section) 0 clamp(4rem, 8vw, 8rem);
+}
+.projects-head {
+  display: grid;
+  gap: 1.25rem;
+  padding-inline: var(--gutter);
+}
+.project-list {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: clamp(2rem, 4vw, 4rem);
+  padding-inline: clamp(0.75rem, 2.4vw, 3rem);
+}
+
+/* ---------- Card ---------- */
+
+.card {
+  --card: #fff;
+  --on-card: var(--color-ink);
+  --glow: rgb(255 255 255 / 0.24);
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: clamp(1.75rem, 2.8vw, 2.75rem);
+  background: var(--card);
+  color: var(--on-card);
+}
+.card-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.5rem 1.5rem 2rem;
+}
+.card-number {
+  font-weight: 600;
+}
+.card-title {
+  margin-top: 0.6rem;
+  font-size: clamp(3.6rem, 7.4vw, 8rem);
+}
+.card-summary {
+  margin-top: 0.75rem;
+  font-size: clamp(1.25rem, 1.75vw, 1.625rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+.card-details {
+  max-width: 44ch;
+  margin-top: 0.9rem;
+}
+.card-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.25rem;
+}
+.card-stack li,
+.card-status {
+  padding: 0.4rem 0.85rem 0.25rem;
+  border-radius: 0.6rem;
+  background: var(--tag);
+  font-size: 1rem;
+  font-weight: 550;
+  line-height: 1.3;
+}
+.card-status {
+  margin-top: 1.4rem;
+}
+.card-link {
+  margin-top: 1.9rem;
+}
+.card-link:focus-visible {
+  outline-color: var(--on-card);
+}
+.card-preview {
+  position: relative;
+  height: min(88vw, 30rem);
+  order: -1;
+  container-type: size;
+}
+.card-light {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: radial-gradient(38rem circle at var(--mx, 50%) var(--my, 20%), var(--glow), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+.card[data-active='true'] .card-light {
+  opacity: 1;
+}
+
+@media (min-width: 1024px) {
+  .projects-head {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+  .card {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    height: clamp(33rem, calc(100svh - var(--nav) - 4rem), 54rem);
+    transform: perspective(1800px) rotateX(calc(var(--py, 0) * -1.6deg)) rotateY(calc(var(--px, 0) * 2deg));
+  }
+  .card-copy {
+    padding: clamp(1.75rem, 3vw, 3.25rem);
+    padding-right: 0;
+  }
+  .card-title {
+    margin-top: auto;
+  }
+  .card-preview {
+    order: 0;
+    height: auto;
+  }
+  .project:nth-child(even) .card {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .project:nth-child(even) .card-preview {
+    order: -1;
+  }
+  .project:nth-child(even) .card-copy {
+    padding-right: clamp(1.75rem, 3vw, 3.25rem);
+    padding-left: 0;
+  }
+}
+@media (min-width: 1024px) and (min-height: 620px) {
+  .project {
+    position: sticky;
+    top: calc(var(--nav) + 0.5rem + var(--i) * 0.6rem);
+  }
+}
+
+/* ---------- Colour worlds ---------- */
+
+.card[data-project='dataguard'] {
+  --card: #0d3b3c;
+  --on-card: #d8f3e6;
+  --tag: rgb(216 243 230 / 0.14);
+  --glow: rgb(74 210 176 / 0.17);
+}
+.card[data-project='dataguard'] .button {
+  --face: #d8f3e6;
+  --edge: #6fa793;
+  --label: #0d3b3c;
+}
+.card[data-project='tripzo'] {
+  --card: #e6d9f9;
+  --on-card: #2c1a48;
+  --tag: rgb(75 43 132 / 0.13);
+}
+.card[data-project='tripzo'] .button {
+  --face: #ffa51f;
+  --edge: #b9620c;
+  --label: #291740;
+}
+.card[data-project='fitflow'] {
+  --card: #2446d8;
+  --on-card: #fff;
+  --tag: rgb(255 255 255 / 0.16);
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.13) 1px, transparent 1px);
+  background-size: 2.5rem 2.5rem;
+  background-position: -1px -1px;
+}
+.card[data-project='darkmetrix'] {
+  --card: #0a0710;
+  --on-card: #f4ecfb;
+  --glow: rgb(176 60 235 / 0.2);
+}
+.card[data-project='darkmetrix'] .button {
+  --face: #da7bf7;
+  --edge: #7b2394;
+  --label: #14061c;
+}
+.card[data-project='rudoworld'] {
+  --card: #f57c22;
+  --on-card: #1b110a;
+}
+.card[data-project='rudoworld'] .button {
+  --face: #1b110a;
+  --edge: #8f3f08;
+  --label: #fff3e6;
+}
+
+/* ---------- Previews ---------- */
+/* Everything is sized in --u, 1% of the preview's shorter side, so scenes scale as a whole. */
+
+.scene {
+  --u: 1cqmin;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: calc(var(--u) * 220);
+}
+.scene i {
+  display: block;
+}
+.dg-table,
+.dg-row,
+.tz-map,
+.tz-panel,
+.ff-barbell,
+.ff-plate,
+.dm-wall,
+.dm-tile,
+.rw-column,
+.rw-drum {
+  transform-style: preserve-3d;
+}
+
+/* DataGuard: duplicate records lift out of the stack */
+.dg-table {
+  position: relative;
+  width: calc(var(--u) * 82);
+  height: calc(var(--u) * 84);
+  transform: translateY(calc(var(--u) * 2)) rotateX(calc(53deg - var(--py, 0) * 6deg))
+    rotateZ(calc(-34deg + var(--px, 0) * 9deg)) scale3d(0.84, 0.84, 0.84);
+}
+.dg-row {
+  --slab: #cdeedd;
+  --mark: #14514f;
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--u) * 10);
+  transform: translate3d(0, calc(var(--from) * var(--u) * 12.2), 0);
+  transition:
+    transform 0.95s cubic-bezier(0.4, 0, 0.15, 1) calc(var(--i) * 45ms),
+    opacity 0.35s calc(var(--i) * 45ms);
+}
+.dg-row[data-copy] {
+  --slab: #ff7a5c;
+  --mark: #6d1420;
+  transform: translate3d(0, calc(var(--from) * var(--u) * 12.2), calc(var(--u) * 5));
+}
+.card[data-active='true'] .dg-row {
+  transform: translate3d(0, calc(var(--to) * var(--u) * 12.2), 0);
+  transition-delay: calc(0.85s + var(--i) * 45ms);
+}
+.card[data-active='true'] .dg-row[data-copy] {
+  opacity: 0;
+  transform: translate3d(calc(var(--u) * 34), calc(var(--from) * var(--u) * 12.2), calc(var(--u) * 46)) rotateZ(16deg);
+  transition-delay: calc(0.35s + var(--i) * 60ms), calc(0.75s + var(--i) * 60ms);
+}
+.dg-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 3.4);
+  padding-inline: calc(var(--u) * 3.4);
+  background: var(--slab);
+}
+.dg-front,
+.dg-side {
+  position: absolute;
+  background: color-mix(in srgb, var(--slab) 62%, #052123);
+}
+.dg-front {
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: calc(var(--u) * 3);
+  transform: rotateX(-90deg);
+  transform-origin: 50% 0;
+}
+.dg-side {
+  top: 0;
+  right: 100%;
+  width: calc(var(--u) * 3);
+  height: 100%;
+  background: color-mix(in srgb, var(--slab) 42%, #052123);
+  transform: rotateY(-90deg);
+  transform-origin: 100% 50%;
+}
+.dg-mark {
+  width: calc(var(--u) * 5);
+  height: calc(var(--u) * 5);
+  flex: none;
+  background: var(--mark);
+}
+.dg-circle {
+  border-radius: 50%;
+}
+.dg-diamond {
+  transform: rotate(45deg) scale(0.84);
+}
+.dg-half {
+  border-radius: 99px 99px 0 0;
+}
+.dg-bar {
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--u) * 2.2);
+  border-radius: 99px;
+  background: var(--mark);
+}
+
+/* Tripzo: the site on a fold-out map */
+.shot-tripzo {
+  background-image: url('../assets/projects/tripzo.webp');
+}
+.tz-map {
+  --fold: calc(66deg - var(--enter, 1) * 42deg + var(--px, 0) * 13deg);
+  position: relative;
+  width: calc(var(--u) * 96);
+  height: calc(var(--u) * 60);
+  transform: rotateX(calc(16deg - var(--py, 0) * 9deg)) rotateY(-6deg) rotateZ(-4deg)
+    translateX(calc((1 - cos(var(--fold))) * var(--u) * 48));
+}
+.tz-panel {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: calc(var(--u) * 19.2);
+  height: calc(var(--u) * 60);
+  transform: rotateY(calc(var(--fold) * var(--turn)));
+  transform-origin: 0 50%;
+}
+.tz-map > .tz-panel {
+  left: 0;
+}
+.tz-face {
+  position: absolute;
+  inset: 0 -0.5px 0 0;
+  background-size: 500% 100%;
+  box-shadow: 0 calc(var(--u) * 5) calc(var(--u) * 9) calc(var(--u) * -3) rgb(44 26 72 / 0.5);
+}
+.tz-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0));
+  opacity: calc(sin(var(--fold)) * 0.7);
+}
+.tz-face[data-shade='true']::after {
+  background: linear-gradient(90deg, rgb(44 26 72 / 0.15), rgb(44 26 72 / 0.75));
+}
+
+/* FitFlow: a barbell, half built and half drawn */
+.ff-barbell {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform: rotateX(calc(-16deg - var(--py, 0) * 12deg)) rotateY(calc(36deg + var(--px, 0) * 26deg)) rotateZ(-7deg)
+    scale3d(0.9, 0.9, 0.9);
+}
+.ff-shaft {
+  position: absolute;
+  left: calc(var(--u) * -58);
+  width: calc(var(--u) * 116);
+  height: calc(var(--u) * 2.4);
+  margin-top: calc(var(--u) * -1.2);
+  background: linear-gradient(90deg, #fff 50%, transparent 50%);
+  border: calc(var(--u) * 0.35) solid #fff;
+}
+.ff-shaft-turned {
+  transform: rotateX(90deg);
+}
+.ff-plate {
+  position: absolute;
+  transform: translateX(calc(var(--x) * var(--u)));
+  transition: transform 0.9s cubic-bezier(0.3, 1.4, 0.4, 1) calc(var(--i) * 50ms);
+}
+.card[data-active='true'] .ff-plate {
+  transform: translateX(calc((var(--x) + var(--spread)) * var(--u)));
+}
+.ff-plate i {
+  position: absolute;
+  width: calc(var(--size) * var(--u));
+  height: calc(var(--size) * var(--u));
+  margin: calc(var(--size) * var(--u) / -2);
+  border: calc(var(--u) * 0.4) solid #fff;
+  border-radius: 50%;
+  transform: translateX(calc(var(--layer) * var(--u) * 1.15)) rotateY(90deg);
+}
+.ff-plate[data-built='true'] i {
+  background: #aebdff;
+  border-color: #aebdff;
+}
+.ff-plate[data-built='true'] i:first-child,
+.ff-plate[data-built='true'] i:last-child {
+  background: radial-gradient(circle, transparent 60%, rgb(36 70 216 / 0.22) 60.8%, rgb(36 70 216 / 0.22) 64%, transparent 64.8%), #fff;
+  border-color: #fff;
+}
+.ff-plate[data-built='false'] i {
+  background: rgb(36 70 216 / 0.35);
+}
+
+/* Dark Metrix: a matrix of flip tiles */
+.shot-darkmetrix-home {
+  background-image: url('../assets/projects/darkmetrix-home.webp');
+}
+.shot-darkmetrix-expertise {
+  background-image: url('../assets/projects/darkmetrix-expertise.webp');
+}
+.dm-wall {
+  position: relative;
+  width: calc(var(--u) * 98);
+  height: calc(var(--u) * 61.25);
+  transform: rotateX(calc(9deg - var(--py, 0) * 7deg)) rotateY(calc(18deg + var(--px, 0) * 12deg));
+}
+.dm-tile {
+  position: absolute;
+  top: calc(var(--r) * 25%);
+  left: calc(var(--c) * 100% / 6);
+  width: calc(100% / 6);
+  height: 25%;
+  transform: translateZ(calc(var(--z) * var(--u) * (46 - var(--enter, 1) * 41))) rotateY(0deg);
+  transition: transform 0.8s cubic-bezier(0.6, 0, 0.2, 1) var(--delay);
+}
+.card[data-active='true'] .dm-tile {
+  transform: translateZ(calc(var(--z) * var(--u) * 5)) rotateY(180deg);
+}
+.dm-tile i {
+  position: absolute;
+  inset: 0.75px;
+  background-position: calc(var(--c) * 20%) calc(var(--r) * 100% / 3);
+  background-size: 600% 400%;
+  backface-visibility: hidden;
+}
+.dm-tile i:last-child {
+  transform: rotateY(180deg);
+}
+
+/* RudoWorld: pages around a turning column */
+.shot-rudoworld-home {
+  background-image: url('../assets/projects/rudoworld-home.webp');
+}
+.shot-rudoworld-about {
+  background-image: url('../assets/projects/rudoworld-about.webp');
+}
+.shot-rudoworld-why {
+  background-image: url('../assets/projects/rudoworld-why.webp');
+}
+.rw {
+  --r: calc(var(--u) * 45);
+  --strip: calc(var(--u) * 7.874);
+  --h: calc(var(--u) * 59);
+}
+.rw-column {
+  width: 0;
+  height: 0;
+  transform: translateZ(calc(var(--r) * -0.6)) rotateX(calc(-10deg - var(--py, 0) * 6deg));
+}
+.rw-drum {
+  transform: rotateY(var(--spin, -52deg));
+}
+.rw-strip {
+  --angle: calc(var(--k) * 10deg);
+  position: absolute;
+  width: calc(var(--strip) + 1px);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--strip) / -2);
+  background-position: calc(var(--slice) * var(--strip) * -1) 0;
+  background-size: calc(var(--strip) * 12) 100%;
+  transform: rotateY(var(--angle)) translateZ(var(--r));
+  backface-visibility: hidden;
+}
+/* The further a strip turns from the light, the darker it gets. Shaded edge to edge, so it reads as a curve. */
+.rw-strip::after {
+  --near: calc((1 - cos(var(--spin, -52deg) + var(--angle) + 11deg)) * 1.1);
+  --far: calc((1 - cos(var(--spin, -52deg) + var(--angle) + 21deg)) * 1.1);
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(26 11 3 / var(--near)), rgb(26 11 3 / var(--far)));
+}
+.rw-lid {
+  position: absolute;
+  width: calc(var(--r) * 2.008);
+  height: calc(var(--r) * 2.008);
+  margin: calc(var(--r) * -1.004);
+  border-radius: 50%;
+  background: #3a2415;
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
+}
