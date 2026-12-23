@@ -478,3 +478,25 @@
   background: #3a2415;
   transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
 }
+
+/* Skolowings: same turning column as RudoWorld */
+.card[data-project='skolowings'] {
+  --card: #14603f;
+  --on-card: #f3fbe9;
+  --tag: rgb(243 251 233 / 0.15);
+  --glow: rgb(255 214 92 / 0.2);
+}
+.card[data-project='skolowings'] .button {
+  --face: #ffd65c;
+  --edge: #b98a12;
+  --label: #10301f;
+}
+.shot-skolowings-1 {
+  background-image: url('../assets/projects/skolowings-home.png');
+}
+.shot-skolowings-2 {
+  background-image: url('../assets/projects/skolowings-schools.png');
+}
+.shot-skolowings-3 {
+  background-image: url('../assets/projects/skolowings-store.png');
+}

@@ -94,7 +94,7 @@ export const skillGroups: { name: string; note?: string; tone: 'light' | 'accent
 ];
 
 export interface Project {
-  id: 'dataguard' | 'tripzo' | 'fitflow' | 'darkmetrix' | 'rudoworld';
+  id: 'dataguard' | 'tripzo' | 'fitflow' | 'darkmetrix' | 'rudoworld' | 'skolowings';
   name: string;
   summary: string;
   details?: string;
@@ -141,6 +141,14 @@ export const projects: Project[] = [
     name: 'RudoWorld',
     summary: 'Website Project',
     link: { label: 'Live Website', href: 'https://www.rudoworld.com/' },
+  },
+  {
+    id: 'skolowings',
+    name: 'Skolowings',
+    summary: 'School-ready, all in one place',
+    details: 'A school discovery and e-commerce platform for finding schools and shopping for school essentials.',
+    stack: ['Next.js', 'Tailwind CSS'],
+    link: { label: 'Live Website', href: 'https://skolowings.com/' },
   },
 ];
 

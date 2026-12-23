@@ -10,6 +10,7 @@ import { DarkMetrixPreview } from './previews/DarkMetrixPreview';
 import { DataGuardPreview } from './previews/DataGuardPreview';
 import { FitFlowPreview } from './previews/FitFlowPreview';
 import { RudoWorldPreview } from './previews/RudoWorldPreview';
+import { SkolowingsPreview } from './previews/SkolowingsPreview';
 import { TripzoPreview } from './previews/TripzoPreview';
 
 const PREVIEWS: Record<Project['id'], ComponentType> = {
@@ -18,6 +19,7 @@ const PREVIEWS: Record<Project['id'], ComponentType> = {
   fitflow: FitFlowPreview,
   darkmetrix: DarkMetrixPreview,
   rudoworld: RudoWorldPreview,
+  skolowings: SkolowingsPreview,
 };
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
@@ -93,7 +95,7 @@ export function Projects() {
           Projects
         </h2>
         <p className="lead" data-settle>
-          Three of these are live on the web, so open them up and look around.
+          Four of these are live on the web, so open them up and look around.
         </p>
       </div>
       <ol className="project-list">
