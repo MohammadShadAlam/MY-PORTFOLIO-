@@ -334,6 +334,22 @@ html:not([data-ready]) :is(.letter, [data-enter]) {
     order: 2;
   }
 }
+
+/* Phones and tablets: after a tap the board floats in the top corner for a moment. */
+@media (max-width: 1023px) {
+  .skills-board {
+    height: min(76vw, 36svh, 26rem);
+  }
+  .skills-board[data-docked='true'] .skills-stage {
+    position: fixed;
+    top: calc(var(--nav) + 0.5rem);
+    right: 0.75rem;
+    z-index: 0;
+    width: min(44vw, 12rem);
+    height: min(44vw, 12rem);
+  }
+}
+
 .skills .lead {
   max-width: 40ch;
   margin-top: 1.5rem;
