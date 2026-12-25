@@ -14,32 +14,6 @@ export function Skills() {
   const touchedAt = useRef(0);
   useSectionMotion(section);
      
-     const [docked, setDocked] = useState(false);
-  const undock = useRef(0);
-
-  // Phones and tablets: the board is above the keys, so bring it into view after a tap.
-  const dock = () => {
-    const board = section.current?.querySelector('.skills-board');
-    if (!board || window.innerWidth >= 1024) return;
-    const box = board.getBoundingClientRect();
-    // Stay put while most of the board can still be seen.
-    if (!docked && box.top + box.height / 2 > 80) return;
-    window.clearTimeout(undock.current);
-    setDocked(true);
-    undock.current = window.setTimeout(() => setDocked(false), 3500);
-  };
-
-  useEffect(() => {
-    const root = section.current;
-    if (!root) return;
-    // Leaving the section puts the board back at once.
-    const observer = new IntersectionObserver(([entry]) => !entry.isIntersecting && setDocked(false));
-    observer.observe(root);
-    return () => {
-      observer.disconnect();
-      window.clearTimeout(undock.current);
-    };
-  }, []);
 
   const press = useCallback((glyph: GlyphName) => {
     touchedAt.current = Date.now();
@@ -87,7 +61,7 @@ export function Skills() {
 
   return (
     <section ref={section} id="skills" className="skills" data-theme="ink" tabIndex={-1}>
-      <div className="skills-board" data-docked={docked}>
+      <div className="skills-board">
         <Stage name="skills" className="skills-stage" />
       </div>
 
@@ -110,10 +84,7 @@ export function Skills() {
                     type="button"
                     className="key"
                     aria-pressed={active === glyph}
-                    onClick={() => {
-                       press(glyph);
-                         dock();
-                        }}
+                    onClick={() => press(glyph)}
                     onFocus={() => press(glyph)}
                     onPointerEnter={(event) => event.pointerType === 'mouse' && press(glyph)}
                     onPointerMove={tilt}
